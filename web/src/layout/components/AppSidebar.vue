@@ -8,7 +8,7 @@ import { IconChevronRight, IconChevronLeft } from '@tabler/icons-vue'
 import { useLayoutStore } from '../store'
 import { useSettingsStore } from '@/stores/settings'
 import { isGroup, isSection, type NavEntry, type NavLink, type NavSection, type NavSectionEntry } from '@/shared/nav'
-import { IconPalette, IconServerCog, IconAdjustments, IconWorldSearch, IconListSearch, IconFileText, IconClock, IconServerBolt, IconTelescope, IconPlugConnected, IconTypography, IconCategory, IconInfoCircle, IconFileImport } from '@tabler/icons-vue'
+import { IconPalette, IconServerCog, IconAdjustments, IconWorldSearch, IconListSearch, IconFileText, IconClock, IconServerBolt, IconTelescope, IconPlugConnected, IconTypography, IconCategory, IconInfoCircle, IconFileImport, IconPackageExport } from '@tabler/icons-vue'
 
 const layout = useLayoutStore()
 const settings = useSettingsStore()
@@ -66,6 +66,7 @@ const navEntries: NavSectionEntry[] = [
   { section: 'settings', order: 40, path: '/tasks', label: 'Задачи', labelKey: 'core_monitoring.nav', icon: IconClock },
   { section: 'settings', order: 50, path: '/settings/core', label: 'Сервер', labelKey: 'setup.nav', icon: IconServerCog },
   { section: 'about', order: 10, path: '/about', label: 'Версия и обновление', labelKey: 'about.nav', icon: IconInfoCircle },
+  { section: 'about', order: 20, path: '/migration', label: 'Миграция в urb-workbench', labelKey: 'about.migration.nav', icon: IconPackageExport },
   // design-system is template chrome (not a module) — link inlined.
   { section: 'development', order: 10, path: '/design-system', label: 'Дизайн-система', labelKey: 'design-system.nav', icon: IconPalette },
 ]

@@ -1,0 +1,1 @@
+import{bj as n,bg as l,bi as o,bk as s,bP as u,bp as f,bv as i}from"./index-CT0w-lfT.js";const e=i(null);function r(){return e}function v(t){const a=f(!1);n(()=>{a.value=!0}),l(()=>{a.value=!0}),o(()=>{a.value=!1}),s(()=>{a.value=!1}),u(()=>{a.value&&(e.value=t())})}export{r as d,v as u};

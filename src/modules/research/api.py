@@ -100,6 +100,7 @@ from src.modules.research.models.note import ResearchNote
 from src.modules.research.services.refetch import plan_unfetched, refetch_sources
 from src.modules.web_search.services.searcher import REFETCH_CHUNK_MAX, Searcher
 from src.modules.research.transfer.api import router as transfer_router
+from src.modules.research.migration.api import router as migration_router
 from src.modules.research.services.search import search_bodies, search_groups, search_researches
 
 router = APIRouter()
@@ -746,5 +747,8 @@ async def delete_note(note_code: str) -> Response:
 # Перенос исследования между установками живёт своим файлом: у него своя предметная область
 # (формат архива, карта кодов, этапы импорта) и ни одной общей модели с ручками реестра.
 router.include_router(transfer_router)
+# Миграция в urb-workbench — слепок всей базы целиком, а не одного исследования: свой файл по той
+# же причине.
+router.include_router(migration_router)
 
 __all__ = ["router"]
