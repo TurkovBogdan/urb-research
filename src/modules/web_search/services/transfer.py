@@ -14,7 +14,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sqlalchemy import select, update
+from sqlalchemy import Table, select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
@@ -62,6 +62,15 @@ def _as_local_page(row: dict[str, Any]) -> dict[str, Any]:
     установке-источнику, а здесь под тем же числом может лежать чужое подключение.
     """
     return {**_with_current_fetch_engine(row), "fetch_access_id": None}
+
+
+def snapshot_tables() -> tuple[Table, ...]:
+    """Таблицы модуля в порядке зависимостей — для полного слепка базы (``research.migration``).
+
+    Состав и порядок — знание этого модуля: страница и прогон ни на что не ссылаются, строка
+    выдачи ссылается на оба. Слепок читает их целиком и как есть, поэтому отдаются сами таблицы.
+    """
+    return (WebSearchPage.__table__, WebSearchQuery.__table__, WebSearchQueryResult.__table__)
 
 
 async def pages_by_codes(codes: list[str]) -> list[WebSearchPage]:
@@ -194,6 +203,7 @@ async def results_insert(rows: list[dict[str, Any]]) -> int:
 
 
 __all__ = [
+    "snapshot_tables",
     "pages_by_codes",
     "searches_by_codes",
     "results_for_searches",
